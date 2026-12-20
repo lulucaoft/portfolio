@@ -360,8 +360,11 @@ html[data-theme="dark"] .borda .p{background:var(--t-preto) #17150F;background-b
 .pc img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .pc.pegou,.pc.arrastando{transform:rotate(0deg) scale(1.07);z-index:70!important;cursor:grabbing;transition:box-shadow .15s;box-shadow:0 3px 3px rgba(0,0,0,.3),0 22px 32px rgba(0,0,0,.55)}
 .tampo.arrumando .pc{transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),transform .6s}
-.arrumar{margin-top:14px;font:700 12px var(--mono);background:#F6DD6B;color:#17150F;border:0;border-radius:4px;padding:9px 13px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.3),0 6px 10px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
-.arrumar:hover{transform:rotate(0) scale(1.04)}.arrumar:focus-visible{outline:3px solid #EDB02A;outline-offset:3px}
+button.zap{background:none;border:0;cursor:pointer}
+.zap.arr{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 56px);transform:rotate(1.6deg);opacity:0;visibility:hidden;pointer-events:none}
+.zap.arr::after{left:auto;right:-11px;transform:rotate(32deg)}
+.zap.arr.on{opacity:1;visibility:visible;pointer-events:auto}
+.zap.arr:hover,.zap.arr:focus-visible{transform:rotate(0) translate(-2px,-3px)}
 .visor{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(12,10,7,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F7F2E4;opacity:0;transition:opacity .18s;overscroll-behavior:contain}
 .visor[hidden]{display:none}.visor.on{opacity:1}
 .vpalco{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -451,7 +454,7 @@ html[data-theme="dark"] .borda .p{background:var(--t-preto) #17150F;background-b
 </div></section>
 
 <section id="mesa" class="mesa"><div class="borda dn" aria-hidden="true"><i class="f"></i><i class="p"></i></div><div class="wrap">
-  <div class="head"><h2 class="bleed">NA MESA.</h2><p class="hint">Clique ou toque em uma peça para ver em tela cheia, com zoom. Arraste para mover (no celular, segure e arraste).</p><button type="button" class="arrumar" id="arrumar">arrumar a mesa</button></div>
+  <div class="head"><h2 class="bleed">NA MESA.</h2><p class="hint">Clique ou toque em uma peça para ver em tela cheia, com zoom. Arraste para mover (no celular, segure e arraste).</p></div>
   <div class="tampo" id="tampo"></div>
 </div><div class="borda up fl" aria-hidden="true"><i class="f"></i><i class="p"></i></div></section>
 
@@ -716,7 +719,7 @@ TP.addEventListener("keydown",function(e){
 espalhar();var rz,larg=TP.clientWidth;
 window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(arr&&arr.mov)return;if(TP.clientWidth!==larg){larg=TP.clientWidth;espalhar()}},120)});
 window.addEventListener("load",espalhar);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(espalhar);
-document.getElementById("arrumar").addEventListener("click",arrumar);
+(function(){function ligar(){var b=document.getElementById("arrumar"),m=document.getElementById("mesa");if(!b)return;b.addEventListener("click",arrumar);if(m&&"IntersectionObserver"in window){new IntersectionObserver(function(e){b.classList.toggle("on",e[0].isIntersecting)},{threshold:0}).observe(m)}else{b.classList.add("on")}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ligar);else ligar()})();
 document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("ll-theme",t)}catch(e){}});
 (function(){var z=document.getElementById("zap"),f=document.getElementById("conversar");if(z&&f&&"IntersectionObserver"in window){new IntersectionObserver(function(e){z.classList.toggle("off",e[0].isIntersecting)},{threshold:.15}).observe(f)}})();
 </script>
@@ -750,5 +753,6 @@ if("IntersectionObserver" in window){new IntersectionObserver(function(e){visibl
 })();
 </script>
 <a class="zap" id="zap" href="https://wa.me/5577981279726?text=Oi%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Me chama no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 5 5"/></svg>me chama no whatsapp</a>
+<button type="button" class="zap arr" id="arrumar" aria-label="Arrumar a mesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg>arrumar a mesa</button>
 </body>
 </html>
